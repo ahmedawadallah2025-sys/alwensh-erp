@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شركة الونش لقطع غيار السيارات — نظام إدارة المخزون والمبيعات والحسابات</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --green: #0f5c3a;
+      --green-dark: #093d26;
+      --green-light: #e6f4ed;
+      --blue: #2563eb;
+      --purple: #6d28d9;
+      --amber: #d97706;
+      --danger: #dc2626;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+
+    .topbar-notice {
+      background: #fffbeb;
+      border-bottom: 1px solid #fde68a;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .8rem;
+      color: #78350f;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-hero {
+      background: linear-gradient(135deg, #0b4a2e 0%, #0f6b43 100%);
+      color: #fff;
+      padding: 16px;
+      border-bottom: 4px solid #083521;
+    }
+    .brand-hero-inner {
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+    .brand-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      background: #137a4d;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: .5px;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .brand-sub {
+      margin: 3px 0 0;
+      font-size: .82rem;
+      color: #d1fae5;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: .82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,.24); }
+
+    .nav-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    @media (max-width: 600px) {
+      .nav-pills { grid-template-columns: repeat(2, 1fr); }
+    }
+    .nav-pill {
+      background: rgba(255,255,255,.12);
+      color: #ecfdf5;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-size: .88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: .15s;
+    }
+    .nav-pill.active {
+      background: #ffffff;
+      color: var(--green);
+      border-color: #ffffff;
+      box-shadow: 0 3px 10px rgba(0,0,0,.14);
+    }
+
+    .container { max-width: 1150px; margin: 16px auto; padding: 0 12px; }
+    .login-box { max-width: 420px; margin: 40px auto; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 2px 6px rgba(15,23,42,.04);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+    .kpi-blue::before { background: var(--blue); }
+    .kpi-green::before { background: var(--green); }
+    .kpi-purple::before { background: var(--purple); }
+    .kpi-amber::before { background: var(--amber); }
+
+    .kpi-title { font-size: .84rem; font-weight: 700; color: var(--muted); }
+    .kpi-main { font-size: 1.3rem; font-weight: 800; margin: 8px 0 6px; color: var(--text); }
+    .kpi-sub { font-size: .78rem; color: var(--muted); line-height: 1.4; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15,23,42,.04);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .section-title { margin: 0; font-size: 1.08rem; font-weight: 800; }
+    .section-meta { margin: 4px 0 0; font-size: .82rem; color: var(--muted); }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .toolbar input { margin-bottom: 0; flex: 1; min-width: 190px; }
+
+    label { display: block; font-size: .84rem; font-weight: 700; margin-bottom: 5px; color: #334155; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: .92rem;
+      margin-bottom: 12px;
+      background: #fff;
+      color: var(--text);
+    }
+    button {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: .88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: var(--green-dark); }
+    button.secondary { background: #475569; }
+    button.edit-btn { background: #0284c7; padding: 6px 10px; font-size: .78rem; }
+    button.danger { background: var(--danger); padding: 6px 10px; font-size: .78rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: .86rem; min-width: 640px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: middle; }
+    th { background: #f8fafc; font-weight: 800; color: #334155; }
+    .qty-badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: .82rem;
+    }
+    .actions-cell { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 999;
+    }
+    .modal-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0,0,0,.22);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .modal-head h3 { margin: 0; font-size: 1rem; }
+
+    .msg { font-size: .85rem; margin-top: 6px; font-weight: 600; }
+    .err { color: var(--danger); }
+    .ok { color: var(--green); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="topAccountBar" class="topbar-notice hidden">
+    <div>
+      <strong>الحساب:</strong> <span id="userEmail"></span>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button id="openCompanyModalBtn" class="secondary" type="button" style="padding:5px 10px;font-size:.78rem;">تعديل الشركة</button>
+      <button id="logoutBtn" class="secondary" type="button" style="padding:5px 10px;font-size:.78rem;">خروج</button>
+    </div>
+  </div>
+
+  <!-- شاشة تسجيل الدخول -->
+  <div id="authSection" class="container">
+    <div class="card login-box">
+      <h2 style="margin-top:0;font-size:1.15rem;color:var(--green);">تسجيل الدخول — شركة الونش</h2>
+      <form id="loginForm">
+        <label for="email">البريد الإلكتروني</label>
+        <input id="email" type="email" value="ahmedawadallah1998@gmail.com" required />
+        <label for="password">كلمة المرور</label>
+        <input id="password" type="password" placeholder="أدخل كلمة المرور" required />
+        <button type="submit" style="width:100%;">دخول إلى النظام</button>
+        <div id="authMsg" class="msg err"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- النظام الرئيسي -->
+  <div id="appSection" class="hidden">
+    <header class="brand-hero">
+      <div class="brand-hero-inner">
+        <div class="brand-top">
+          <div class="brand-identity">
+            <div id="brandLogoText" class="brand-logo">ونش</div>
+            <div>
+              <h1 id="companyNameHeading" class="brand-title">شركة الونش لقطع غيار السيارات</h1>
+              <p id="companySubHeading" class="brand-sub">نظام إدارة المخزون والمبيعات والحسابات</p>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button id="backupBtn" class="btn-ghost" type="button">نسخة احتياطية</button>
+            <button id="restoreBtn" class="btn-ghost" type="button">استعادة</button>
+            <input id="restoreFileInput" type="file" accept="application/json,.json" class="hidden" />
+          </div>
+        </div>
+
+        <nav class="nav-pills">
+          <button class="nav-pill active" data-tab="inventory" type="button">1. المخزون</button>
+          <button class="nav-pill" data-tab="sales" type="button">2. المبيعات</button>
+          <button class="nav-pill" data-tab="expenses" type="button">3. المصاريف والموردين</button>
+          <button class="nav-pill" data-tab="partners" type="button">4. الشركاء</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- البطاقات الأربع في الأعلى -->
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-blue">
+          <div class="kpi-title">إجمالي المبيعات</div>
+          <div id="kpiSalesVal" class="kpi-main">0 ج.م</div>
+          <div id="kpiSalesCount" class="kpi-sub">عدد الفواتير المسجلة: 0</div>
+        </div>
+
+        <div class="kpi-card kpi-green">
+          <div class="kpi-title">قيمة المخزون</div>
+          <div id="kpiStockVal" class="kpi-main">0 ج.م</div>
+          <div id="kpiStockQty" class="kpi-sub">إجمالي القطع المتاحة: 0 قطعة</div>
+        </div>
+
+        <div class="kpi-card kpi-purple">
+          <div class="kpi-title">صافي رصيد الشركاء</div>
+          <div id="kpiPartnersNet" class="kpi-main">0 ج.م</div>
+          <div id="kpiPartnersSub" class="kpi-sub">رأس المال: 0 ج.م • مسحوبات: 0 ج.م</div>
+        </div>
+
+        <div class="kpi-card kpi-amber">
+          <div class="kpi-title">المصروفات والموردين</div>
+          <div id="kpiExpensesTotal" class="kpi-main">0 ج.م</div>
+          <div id="kpiExpensesSub" class="kpi-sub">مدفوع: 0 ج.م • متبقي: 0 ج.م</div>
+        </div>
+      </div>
+
+      <!-- 1. المخزون -->
+      <section id="tab-inventory" class="card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">1. المخزون وقطع الغيار</h2>
+            <p id="invSummaryLine" class="section-meta">إجمالي الكميات: 0 • إجمالي قيمة المخزون: 0 ج.م</p>
+          </div>
+          <button id="toggleAddItemBtn" type="button">+ إضافة قطعة</button>
+        </div>
+
+        <form id="itemForm" class="grid-3 hidden" style="background:#f8fafc;border:1px solid var(--border);padding:14px;border-radius:12px;margin-bottom:14px;">
+          <div>
+            <label for="itemName">اسم القطعة *</label>
+            <input id="itemName" type="text" placeholder="مثال: عداد لانسر بومة" required />
+          </div>
+          <div>
+            <label for="itemCode">الكود / الموديل</label>
+            <input id="itemCode" type="text" placeholder="مثال: لانسر بومة" />
+          </div>
+          <div>
+            <label for="itemQty">الكمية المتاحة *</label>
+            <input id="itemQty" type="number" min="0" step="1" required />
+          </div>
+          <div>
+            <label for="itemBuy">سعر الشراء (ج.م) *</label>
+            <input id="itemBuy" type="number" min="0" step="0.01" required />
+          </div>
+          <div>
+            <label for="itemSell">سعر البيع (ج.م) *</label>
+            <input id="itemSell" type="number" min="0" step="0.01" required />
+          </div>
+          <div style="display:flex;align-items:flex-end;gap:8px;margin-bottom:12px;">
+            <button type="submit" style="flex:1;">حفظ القطعة</button>
+            <button id="cancelAddItemBtn" class="secondary" type="button">إلغاء</button>
+          </div>
+        </form>
+        <div id="invMsg" class="msg"></div>
+
+        <div class="toolbar">
+          <input id="searchItem" type="text" placeholder="بحث باسم القطعة أو الموديل..." />
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>اسم القطعة</th>
+                <th>الكود / الموديل</th>
+                <th>الكمية المتاحة</th>
+                <th>سعر الشراء</th>
+                <th>سعر البيع</th>
+                <th>الإجمالي</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="itemsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. المبيعات -->
+      <section id="tab-sales" class="card hidden">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">2. المبيعات والفواتير</h2>
+            <p class="section-meta">تسجيل مبيعات مع خصم تلقائي من المخزون وإمكانية التعديل والحذف</p>
+          </div>
+        </div>
+
+        <form id="saleForm" class="grid-2">
+          <div>
+            <label for="saleItemSelect">اختر القطعة من المخزون *</label>
+            <select id="saleItemSelect" required></select>
+          </div>
+          <div>
+            <label for="saleQty">الكمية المباعة *</label>
+            <input id="saleQty" type="number" min="1" step="1" value="1" required />
+          </div>
+          <div>
+            <label for="salePrice">سعر البيع للوحدة (ج.م) *</label>
+            <input id="salePrice" type="number" min="0" step="0.01" required />
+          </div>
+          <div>
+            <label for="saleCustomer">اسم العميل / ملاحظة</label>
+            <input id="saleCustomer" type="text" placeholder="اختياري" />
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button type="submit" style="width:100%;">إتمام البيع وخصم الكمية</button>
+          </div>
+        </form>
+        <div id="saleMsg" class="msg"></div>
+
+        <div class="table-wrap" style="margin-top:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>القطعة</th>
+                <th>الكمية</th>
+                <th>سعر الوحدة</th>
+                <th>الإجمالي</th>
+                <th>الربح</th>
+                <th>العميل / ملاحظة</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="salesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. المصاريف والموردين -->
+      <section id="tab-expenses" class="card hidden">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">3. المصاريف والموردين</h2>
+            <p class="section-meta">متابعة المصروفات والمدفوع والمتبقي للموردين مع التعديل والحذف</p>
+          </div>
+        </div>
+
+        <form id="expenseForm" class="grid-3">
+          <div>
+            <label for="expTitle">البيان / اسم المورد *</label>
+            <input id="expTitle" type="text" required />
+          </div>
+          <div>
+            <label for="expPaid">المدفوع (ج.م) *</label>
+            <input id="expPaid" type="number" min="0" step="0.01" required />
+          </div>
+          <div>
+            <label for="expRemaining">المتبقي (ج.م)</label>
+            <input id="expRemaining" type="number" min="0" step="0.01" value="0" />
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button type="submit" style="width:100%;">إضافة بند</button>
+          </div>
+        </form>
+        <div id="expMsg" class="msg"></div>
+
+        <div class="table-wrap" style="margin-top:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>البيان / المورد</th>
+                <th>المدفوع</th>
+                <th>المتبقي</th>
+                <th>الإجمالي</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="expensesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. الشركاء -->
+      <section id="tab-partners" class="card hidden">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">4. الشركاء</h2>
+            <p class="section-meta">إدارة رأس المال والمسحوبات وصافي رصيد الشركاء مع التعديل والحذف</p>
+          </div>
+        </div>
+
+        <form id="partnerForm" class="grid-3">
+          <div>
+            <label for="partnerName">اسم الشريك *</label>
+            <input id="partnerName" type="text" required />
+          </div>
+          <div>
+            <label for="partnerCapital">رأس المال (ج.م) *</label>
+            <input id="partnerCapital" type="number" step="0.01" required />
+          </div>
+          <div>
+            <label for="partnerWithdrawals">المسحوبات (ج.م)</label>
+            <input id="partnerWithdrawals" type="number" min="0" step="0.01" value="0" />
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button type="submit" style="width:100%;">حفظ الشريك</button>
+          </div>
+        </form>
+        <div id="partnerMsg" class="msg"></div>
+
+        <div class="table-wrap" style="margin-top:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>اسم الشريك</th>
+                <th>رأس المال</th>
+                <th>المسحوبات</th>
+                <th>الصافي</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="partnersTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- نافذة تعديل بيانات الشركة -->
+  <div id="companyModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>تعديل بيانات الشركة</h3>
+        <button id="closeCompanyModalBtn" class="secondary" type="button" style="padding:5px 10px;">إغلاق</button>
+      </div>
+      <form id="companyForm">
+        <label for="cfgLogo">شعار الهيدر (مثال: ونش)</label>
+        <input id="cfgLogo" type="text" required />
+        <label for="cfgName">اسم الشركة *</label>
+        <input id="cfgName" type="text" required />
+        <label for="cfgSubtitle">الوصف الفرعي *</label>
+        <input id="cfgSubtitle" type="text" required />
+        <button type="submit" style="width:100%;">حفظ بيانات الشركة</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة تعديل أي سجل -->
+  <div id="editModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="editModalTitle">تعديل السجل</h3>
+        <button id="closeEditModalBtn" class="secondary" type="button" style="padding:5px 10px;">إغلاق</button>
+      </div>
+      <form id="editRecordForm">
+        <div id="editFieldsContainer"></div>
+        <button type="submit" style="width:100%;">حفظ التعديلات</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, doc, setDoc, updateDoc, deleteDoc,
+      onSnapshot, runTransaction, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCy6wysvhdUBil8p4ltUG1Wcfi9LJESeqY",
+      authDomain: "alwensh-erp.firebaseapp.com",
+      projectId: "alwensh-erp",
+      storageBucket: "alwensh-erp.firebasestorage.app",
+      messagingSenderId: "928099675373",
+      appId: "1:928099675373:web:0155c35b8bcd3b8d81b0e4",
+      measurementId: "G-6M6FMZRZ3C"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let companyConfig = {
+      logo: "ونش",
+      name: "شركة الونش لقطع غيار السيارات",
+      subtitle: "نظام إدارة المخزون والمبيعات والحسابات"
+    };
+    let itemsCache = [];
+    let salesCache = [];
+    let expensesCache = [];
+    let partnersCache = [];
+    let unsubs = [];
+    let editingContext = null;
+
+    const fmt = (n) => `${Number(n || 0).toLocaleString("ar-EG")} ج.م`;
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+
+    const authSection = document.getElementById("authSection");
+    const appSection = document.getElementById("appSection");
+    const topAccountBar = document.getElementById("topAccountBar");
+    const userEmail = document.getElementById("userEmail");
+    const authMsg = document.getElementById("authMsg");
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      authMsg.textContent = "";
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          document.getElementById("email").value.trim(),
+          document.getElementById("password").value
+        );
+      } catch (err) {
+        authMsg.textContent = `تعذر تسجيل الدخول (${err.code || "unknown"}): ${err.message || "تحقق من البيانات"}`;
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    document.querySelectorAll(".nav-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        ["inventory", "sales", "expenses", "partners"].forEach((t) => {
+          document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== target);
+        });
+      });
+    });
+
+    function renderCompanyHeader() {
+      document.getElementById("brandLogoText").textContent = companyConfig.logo || "ونش";
+      document.getElementById("companyNameHeading").textContent = companyConfig.name || "شركة الونش لقطع غيار السيارات";
+      document.getElementById("companySubHeading").textContent = companyConfig.subtitle || "نظام إدارة المخزون والمبيعات والحسابات";
+      document.title = `${companyConfig.name} — ${companyConfig.subtitle}`;
+    }
+
+    const companyModal = document.getElementById("companyModal");
+    document.getElementById("openCompanyModalBtn").addEventListener("click", () => {
+      document.getElementById("cfgLogo").value = companyConfig.logo;
+      document.getElementById("cfgName").value = companyConfig.name;
+      document.getElementById("cfgSubtitle").value = companyConfig.subtitle;
+      companyModal.classList.remove("hidden");
+    });
+    document.getElementById("closeCompanyModalBtn").addEventListener("click", () => companyModal.classList.add("hidden"));
+    document.getElementById("companyForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const updated = {
+        logo: document.getElementById("cfgLogo").value.trim() || "ونش",
+        name: document.getElementById("cfgName").value.trim(),
+        subtitle: document.getElementById("cfgSubtitle").value.trim()
+      };
+      await setDoc(doc(db, "settings", "company"), updated, { merge: true });
+      companyConfig = updated;
+      renderCompanyHeader();
+      companyModal.classList.add("hidden");
+    });
+
+    function clearListeners() {
+      unsubs.forEach((u) => u());
+      unsubs = [];
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      clearListeners();
+      if (user) {
+        authSection.classList.add("hidden");
+        appSection.classList.remove("hidden");
+        topAccountBar.classList.remove("hidden");
+        userEmail.textContent = user.email;
+        renderCompanyHeader();
+        startRealtimeListeners();
+      } else {
+        authSection.classList.remove("hidden");
+        appSection.classList.add("hidden");
+        topAccountBar.classList.add("hidden");
+      }
+    });
+
+    function updateKPIs() {
+      const totalQty = itemsCache.reduce((s, x) => s + Number(x.qty || 0), 0);
+      const stockCost = itemsCache.reduce((s, x) => s + Number(x.qty || 0) * Number(x.buyPrice || 0), 0);
+      const totalSales = salesCache.reduce((s, x) => s + Number(x.total || 0), 0);
+
+      const capitalSum = partnersCache.reduce((s, x) => s + Number(x.capital || 0), 0);
+      const withdrawalsSum = partnersCache.reduce((s, x) => s + Number(x.withdrawals || 0), 0);
+      const partnersNet = capitalSum - withdrawalsSum;
+
+      const paidSum = expensesCache.reduce((s, x) => s + Number(x.paid || 0), 0);
+      const remSum = expensesCache.reduce((s, x) => s + Number(x.remaining || 0), 0);
+      const expTotal = paidSum + remSum;
+
+      document.getElementById("kpiSalesVal").textContent = fmt(totalSales);
+      document.getElementById("kpiSalesCount").textContent = `عدد الفواتير المسجلة: ${salesCache.length.toLocaleString("ar-EG")}`;
+
+      document.getElementById("kpiStockVal").textContent = fmt(stockCost);
+      document.getElementById("kpiStockQty").textContent = `إجمالي القطع المتاحة: ${totalQty.toLocaleString("ar-EG")} قطعة`;
+
+      document.getElementById("kpiPartnersNet").textContent = fmt(partnersNet);
+      document.getElementById("kpiPartnersSub").textContent = `رأس المال: ${fmt(capitalSum)} • مسحوبات: ${fmt(withdrawalsSum)}`;
+
+      document.getElementById("kpiExpensesTotal").textContent = fmt(expTotal);
+      document.getElementById("kpiExpensesSub").textContent = `مدفوع: ${fmt(paidSum)} • متبقي: ${fmt(remSum)}`;
+
+      document.getElementById("invSummaryLine").textContent =
+        `إجمالي الكميات: ${totalQty.toLocaleString("ar-EG")} • إجمالي قيمة المخزون: ${fmt(stockCost)}`;
+    }
+
+    function renderItems() {
+      const q = document.getElementById("searchItem").value.trim().toLowerCase();
+      const tbody = document.getElementById("itemsTableBody");
+      const select = document.getElementById("saleItemSelect");
+
+      const filtered = itemsCache.filter((it) =>
+        (it.name || "").toLowerCase().includes(q) || (it.code || "").toLowerCase().includes(q)
+      );
+
+      tbody.innerHTML = filtered.map((it) => {
+        const lineTotal = Number(it.qty || 0) * Number(it.buyPrice || 0);
+        return `
+          <tr>
+            <td><strong>${esc(it.name)}</strong></td>
+            <td>${esc(it.code || "—")}</td>
+            <td><span class="qty-badge">${Number(it.qty || 0).toLocaleString("ar-EG")}</span></td>
+            <td>${fmt(it.buyPrice)}</td>
+            <td>${fmt(it.sellPrice)}</td>
+            <td>${fmt(lineTotal)}</td>
+            <td class="actions-cell">
+              <button class="edit-btn" data-edit-item="${esc(it.id)}" type="button">تعديل</button>
+              <button class="danger" data-del-item="${esc(it.id)}" type="button">حذف</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("[data-edit-item]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = itemsCache.find((x) => x.id === btn.dataset.editItem);
+          if (!item) return;
+          openEditModal("item", item, "تعديل قطعة في المخزون", [
+            { key: "name", label: "اسم القطعة *", type: "text", value: item.name, required: true },
+            { key: "code", label: "الكود / الموديل", type: "text", value: item.code || "" },
+            { key: "qty", label: "الكمية المتاحة *", type: "number", step: "1", min: "0", value: item.qty ?? 0, required: true },
+            { key: "buyPrice", label: "سعر الشراء (ج.م) *", type: "number", step: "0.01", min: "0", value: item.buyPrice ?? 0, required: true },
+            { key: "sellPrice", label: "سعر البيع (ج.م) *", type: "number", step: "0.01", min: "0", value: item.sellPrice ?? 0, required: true }
+          ]);
+        });
+      });
+
+      tbody.querySelectorAll("[data-del-item]").forEach((b) => {
+        b.addEventListener("click", async () => {
+          if (confirm("حذف هذه القطعة نهائياً من المخزون؟")) {
+            await deleteDoc(doc(db, "items", b.dataset.delItem));
+          }
+        });
+      });
+
+      const available = itemsCache.filter((it) => Number(it.qty || 0) > 0);
+      select.innerHTML = available.length
+        ? available.map((it) => `<option value="${esc(it.id)}" data-price="${it.sellPrice || 0}">${esc(it.name)} (متاح: ${it.qty})</option>`).join("")
+        : `<option value="">لا توجد أصناف متاحة بمخزون أكبر من صفر</option>`;
+
+      syncSaleDefaultPrice();
+      updateKPIs();
+    }
+
+    function syncSaleDefaultPrice() {
+      const select = document.getElementById("saleItemSelect");
+      const opt = select.options[select.selectedIndex];
+      if (opt && opt.dataset.price !== undefined) {
+        document.getElementById("salePrice").value = opt.dataset.price;
+      }
+    }
+
+    document.getElementById("saleItemSelect").addEventListener("change", syncSaleDefaultPrice);
+    document.getElementById("searchItem").addEventListener("input", renderItems);
+
+    const itemForm = document.getElementById("itemForm");
+    document.getElementById("toggleAddItemBtn").addEventListener("click", () => {
+      itemForm.classList.toggle("hidden");
+    });
+    document.getElementById("cancelAddItemBtn").addEventListener("click", () => {
+      itemForm.reset();
+      itemForm.classList.add("hidden");
+    });
+
+    itemForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const invMsg = document.getElementById("invMsg");
+      invMsg.className = "msg";
+      invMsg.textContent = "جاري الحفظ...";
+      try {
+        await addDoc(collection(db, "items"), {
+          name: document.getElementById("itemName").value.trim(),
+          code: document.getElementById("itemCode").value.trim(),
+          qty: Number(document.getElementById("itemQty").value),
+          buyPrice: Number(document.getElementById("itemBuy").value),
+          sellPrice: Number(document.getElementById("itemSell").value),
+          createdAt: serverTimestamp()
+        });
+        e.target.reset();
+        itemForm.classList.add("hidden");
+        invMsg.className = "msg ok";
+        invMsg.textContent = "تم حفظ القطعة في المخزون.";
+      } catch (err) {
+        invMsg.className = "msg err";
+        invMsg.textContent = "تعذر حفظ القطعة.";
+      }
+    });
+
+    document.getElementById("saleForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const saleMsg = document.getElementById("saleMsg");
+      saleMsg.className = "msg";
+      const itemId = document.getElementById("saleItemSelect").value;
+      const soldQty = Number(document.getElementById("saleQty").value);
+      const unitPrice = Number(document.getElementById("salePrice").value);
+      const customer = document.getElementById("saleCustomer").value.trim();
+
+      if (!itemId) {
+        saleMsg.className = "msg err";
+        saleMsg.textContent = "اختر قطعة متاحة أولاً.";
+        return;
+      }
+
+      saleMsg.textContent = "جاري إتمام البيع...";
+      try {
+        const itemRef = doc(db, "items", itemId);
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(itemRef);
+          if (!snap.exists()) throw new Error("القطعة غير موجودة");
+          const currentQty = Number(snap.data().qty || 0);
+          const buyPrice = Number(snap.data().buyPrice || 0);
+          if (soldQty > currentQty) throw new Error("الكمية المطلوبة أكبر من المتاح");
+
+          tx.update(itemRef, { qty: currentQty - soldQty });
+          tx.set(doc(collection(db, "sales")), {
+            itemId,
+            itemName: snap.data().name,
+            qty: soldQty,
+            unitPrice,
+            buyPrice,
+            total: soldQty * unitPrice,
+            profit: (unitPrice - buyPrice) * soldQty,
+            customer,
+            createdAt: serverTimestamp()
+          });
+        });
+
+        e.target.reset();
+        syncSaleDefaultPrice();
+        saleMsg.className = "msg ok";
+        saleMsg.textContent = "تم تسجيل المبيع وخصم الكمية.";
+      } catch (err) {
+        saleMsg.className = "msg err";
+        saleMsg.textContent = err.message || "تعذر إتمام البيع.";
+      }
+    });
+
+    function renderSales() {
+      const tbody = document.getElementById("salesTableBody");
+      tbody.innerHTML = salesCache.map((s) => `
+        <tr>
+          <td><strong>${esc(s.itemName || "")}</strong></td>
+          <td>${Number(s.qty || 0).toLocaleString("ar-EG")}</td>
+          <td>${fmt(s.unitPrice)}</td>
+          <td>${fmt(s.total)}</td>
+          <td>${fmt(s.profit)}</td>
+          <td>${esc(s.customer || "—")}</td>
+          <td class="actions-cell">
+            <button class="edit-btn" data-edit-sale="${esc(s.id)}" type="button">تعديل</button>
+            <button class="danger" data-del-sale="${esc(s.id)}" type="button">حذف</button>
+          </td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("[data-edit-sale]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sale = salesCache.find((x) => x.id === btn.dataset.editSale);
+          if (!sale) return;
+          openEditModal("sale", sale, "تعديل فاتورة مبيع", [
+            { key: "itemName", label: "اسم القطعة *", type: "text", value: sale.itemName, required: true },
+            { key: "qty", label: "الكمية *", type: "number", min: "1", step: "1", value: sale.qty ?? 1, required: true },
+            { key: "unitPrice", label: "سعر الوحدة (ج.م) *", type: "number", min: "0", step: "0.01", value: sale.unitPrice ?? 0, required: true },
+            { key: "buyPrice", label: "سعر الشراء للوحدة (ج.م)", type: "number", min: "0", step: "0.01", value: sale.buyPrice ?? 0 },
+            { key: "customer", label: "العميل / ملاحظة", type: "text", value: sale.customer || "" }
+          ]);
+        });
+      });
+
+      tbody.querySelectorAll("[data-del-sale]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (confirm("حذف سجل المبيع؟")) {
+            await deleteDoc(doc(db, "sales", btn.dataset.delSale));
+          }
+        });
+      });
+
+      updateKPIs();
+    }
+
+    document.getElementById("expenseForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const paid = Number(document.getElementById("expPaid").value || 0);
+      const remaining = Number(document.getElementById("expRemaining").value || 0);
+      await addDoc(collection(db, "expenses"), {
+        title: document.getElementById("expTitle").value.trim(),
+        paid,
+        remaining,
+        amount: paid + remaining,
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+    });
+
+    function renderExpenses() {
+      const tbody = document.getElementById("expensesTableBody");
+      tbody.innerHTML = expensesCache.map((x) => {
+        const paid = Number(x.paid ?? x.amount ?? 0);
+        const rem = Number(x.remaining ?? 0);
+        const total = paid + rem;
+        return `
+          <tr>
+            <td><strong>${esc(x.title)}</strong></td>
+            <td>${fmt(paid)}</td>
+            <td>${fmt(rem)}</td>
+            <td>${fmt(total)}</td>
+            <td class="actions-cell">
+              <button class="edit-btn" data-edit-exp="${esc(x.id)}" type="button">تعديل</button>
+              <button class="danger" data-del-exp="${esc(x.id)}" type="button">حذف</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("[data-edit-exp]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const exp = expensesCache.find((x) => x.id === btn.dataset.editExp);
+          if (!exp) return;
+          openEditModal("expense", exp, "تعديل مصروف / مورد", [
+            { key: "title", label: "البيان / اسم المورد *", type: "text", value: exp.title, required: true },
+            { key: "paid", label: "المدفوع (ج.م) *", type: "number", min: "0", step: "0.01", value: exp.paid ?? exp.amount ?? 0, required: true },
+            { key: "remaining", label: "المتبقي (ج.م)", type: "number", min: "0", step: "0.01", value: exp.remaining ?? 0 }
+          ]);
+        });
+      });
+
+      tbody.querySelectorAll("[data-del-exp]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (confirm("حذف هذا البند؟")) {
+            await deleteDoc(doc(db, "expenses", btn.dataset.delExp));
+          }
+        });
+      });
+
+      updateKPIs();
+    }
+
+    document.getElementById("partnerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "partners"), {
+        name: document.getElementById("partnerName").value.trim(),
+        capital: Number(document.getElementById("partnerCapital").value || 0),
+        withdrawals: Number(document.getElementById("partnerWithdrawals").value || 0),
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+    });
+
+    function renderPartners() {
+      const tbody = document.getElementById("partnersTableBody");
+      tbody.innerHTML = partnersCache.map((p) => {
+        const cap = Number(p.capital || 0);
+        const wd = Number(p.withdrawals || 0);
+        const net = cap - wd;
+        return `
+          <tr>
+            <td><strong>${esc(p.name)}</strong></td>
+            <td>${fmt(cap)}</td>
+            <td>${fmt(wd)}</td>
+            <td>${fmt(net)}</td>
+            <td class="actions-cell">
+              <button class="edit-btn" data-edit-partner="${esc(p.id)}" type="button">تعديل</button>
+              <button class="danger" data-del-partner="${esc(p.id)}" type="button">حذف</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("[data-edit-partner]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const partner = partnersCache.find((x) => x.id === btn.dataset.editPartner);
+          if (!partner) return;
+          openEditModal("partner", partner, "تعديل بيانات الشريك", [
+            { key: "name", label: "اسم الشريك *", type: "text", value: partner.name, required: true },
+            { key: "capital", label: "رأس المال (ج.م) *", type: "number", step: "0.01", value: partner.capital ?? 0, required: true },
+            { key: "withdrawals", label: "المسحوبات (ج.م)", type: "number", min: "0", step: "0.01", value: partner.withdrawals ?? 0 }
+          ]);
+        });
+      });
+
+      tbody.querySelectorAll("[data-del-partner]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (confirm("حذف بيانات هذا الشريك؟")) {
+            await deleteDoc(doc(db, "partners", btn.dataset.delPartner));
+          }
+        });
+      });
+
+      updateKPIs();
+    }
+
+    const editModal = document.getElementById("editModal");
+    function openEditModal(type, record, title, fields) {
+      editingContext = { type, id: record.id, record };
+      document.getElementById("editModalTitle").textContent = title;
+      const container = document.getElementById("editFieldsContainer");
+      container.innerHTML = fields.map((f) => `
+        <label for="ef_${f.key}">${f.label}</label>
+        <input
+          id="ef_${f.key}"
+          name="${f.key}"
+          type="${f.type}"
+          value="${esc(f.value)}"
+          ${f.step ? `step="${f.step}"` : ""}
+          ${f.min !== undefined ? `min="${f.min}"` : ""}
+          ${f.required ? "required" : ""}
+        />
+      `).join("");
+      editModal.classList.remove("hidden");
+    }
+
+    document.getElementById("closeEditModalBtn").addEventListener("click", () => {
+      editingContext = null;
+      editModal.classList.add("hidden");
+    });
+
+    document.getElementById("editRecordForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!editingContext) return;
+      const { type, id } = editingContext;
+      const fd = new FormData(e.target);
+
+      if (type === "item") {
+        await updateDoc(doc(db, "items", id), {
+          name: String(fd.get("name") || "").trim(),
+          code: String(fd.get("code") || "").trim(),
+          qty: Number(fd.get("qty") || 0),
+          buyPrice: Number(fd.get("buyPrice") || 0),
+          sellPrice: Number(fd.get("sellPrice") || 0)
+        });
+      } else if (type === "sale") {
+        const qty = Number(fd.get("qty") || 1);
+        const unitPrice = Number(fd.get("unitPrice") || 0);
+        const buyPrice = Number(fd.get("buyPrice") || 0);
+        await updateDoc(doc(db, "sales", id), {
+          itemName: String(fd.get("itemName") || "").trim(),
+          qty,
+          unitPrice,
+          buyPrice,
+          total: qty * unitPrice,
+          profit: (unitPrice - buyPrice) * qty,
+          customer: String(fd.get("customer") || "").trim()
+        });
+      } else if (type === "expense") {
+        const paid = Number(fd.get("paid") || 0);
+        const remaining = Number(fd.get("remaining") || 0);
+        await updateDoc(doc(db, "expenses", id), {
+          title: String(fd.get("title") || "").trim(),
+          paid,
+          remaining,
+          amount: paid + remaining
+        });
+      } else if (type === "partner") {
+        await updateDoc(doc(db, "partners", id), {
+          name: String(fd.get("name") || "").trim(),
+          capital: Number(fd.get("capital") || 0),
+          withdrawals: Number(fd.get("withdrawals") || 0)
+        });
+      }
+
+      editingContext = null;
+      editModal.classList.add("hidden");
+    });
+
+    // نسخة احتياطية واستعادة JSON
+    document.getElementById("backupBtn").addEventListener("click", () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        company: companyConfig,
+        items: itemsCache,
+        sales: salesCache,
+        expenses: expensesCache,
+        partners: partnersCache
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `alwensh-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    const restoreInput = document.getElementById("restoreFileInput");
+    document.getElementById("restoreBtn").addEventListener("click", () => restoreInput.click());
+    restoreInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (data.company) {
+          await setDoc(doc(db, "settings", "company"), data.company, { merge: true });
+        }
+        for (const it of (data.items || [])) {
+          const { id, ...rest } = it;
+          await addDoc(collection(db, "items"), rest);
+        }
+        for (const s of (data.sales || [])) {
+          const { id, ...rest } = s;
+          await addDoc(collection(db, "sales"), rest);
+        }
+        for (const ex of (data.expenses || [])) {
+          const { id, ...rest } = ex;
+          await addDoc(collection(db, "expenses"), rest);
+        }
+        for (const p of (data.partners || [])) {
+          const { id, ...rest } = p;
+          await addDoc(collection(db, "partners"), rest);
+        }
+        alert("تمت استعادة النسخة الاحتياطية بنجاح.");
+      } catch {
+        alert("تعذر قراءة ملف النسخة الاحتياطية.");
+      }
+      e.target.value = "";
+    });
+
+    function startRealtimeListeners() {
+      unsubs.push(onSnapshot(doc(db, "settings", "company"), (snap) => {
+        if (snap.exists()) {
+          companyConfig = { ...companyConfig, ...snap.data() };
+          renderCompanyHeader();
+        }
+      }));
+
+      unsubs.push(onSnapshot(collection(db, "items"), (snap) => {
+        itemsCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderItems();
+      }));
+
+      unsubs.push(onSnapshot(collection(db, "sales"), (snap) => {
+        salesCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderSales();
+      }));
+
+      unsubs.push(onSnapshot(collection(db, "expenses"), (snap) => {
+        expensesCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderExpenses();
+      }));
+
+      unsubs.push(onSnapshot(collection(db, "partners"), (snap) => {
+        partnersCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderPartners();
+      }));
+    }
+  </script>
+</body>
+</html>
